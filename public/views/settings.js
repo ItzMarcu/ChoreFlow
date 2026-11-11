@@ -187,6 +187,9 @@ export function renderSettings() {
             return;
         }
     
+        // aggiorna il localStorage con la nuova stanza: 
+        localStorage.setItem('rooms', JSON.stringify(await getRooms(localStorage.getItem('house_url'))));
+
         dom.querySelector('#confirm-room-creation').disabled = false;
         dom.querySelector('#confirm-room-creation').textContent = 'Crea';
         dom.querySelector('#confirm-room-creation').opacity = 1;
