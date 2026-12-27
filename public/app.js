@@ -21,7 +21,7 @@ const routes = {
 };
 
 const hiddenNavRoutes = ['login', 'register', 'onboarding', 'notfound'];
-
+const legalRoutes = ['cookie', 'privacy', 'termini'];
 
 async function router() {
     // Controllo sull # dello URL
@@ -33,6 +33,12 @@ async function router() {
     const route = window.location.hash.slice(1);
     const isAuthRoute = hiddenNavRoutes.includes(route);
     const isAuthenticated = await checkAuth();
+
+    // Controlla se la route apppartiene a legalRoutes (non richiede il token di accesso)
+    if (legalRoutes.includes(route)) {
+        window.location.href = `legal/${route}.html`;
+        return;
+    }
 
     // Attiva/Disattiva la nav in caso di schermate di login/register
     if (hiddenNavRoutes.includes(route))

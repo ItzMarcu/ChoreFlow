@@ -14,6 +14,12 @@ export function renderLogin() {
 
                 <button id="login-button">Accedi</button>
                 <p>Non hai ancora un'account? <a href="#register">Registrati</a></p>
+                
+                <div class="footer">
+                    <a href='#privacy'>Privacy Policy</a>
+                    <a href='#cookie'>Cookie Policy</a>
+                    <a href='#termini'>Termini e Condizioni</a>
+                </div>
             </div>
         </form>
 

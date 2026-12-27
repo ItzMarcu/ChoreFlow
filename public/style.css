@@ -1495,3 +1495,13 @@ h1 + h2 {
 .btn-back:hover {
   color: var(--color-secondary);
 }
+
+/*=========================================================
+                  Documenti Legali
+ =========================================================*/
+
+ .footer a {
+  font-size: 0.7rem;
+  text-decoration: underline;
+  color: var(--color-secondary);
+ }
