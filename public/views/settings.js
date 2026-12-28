@@ -2,7 +2,7 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderSettings() {
     const dom = document.createElement('div');
-    dom.innerHTML = `
+    dom.innerHTML = html`
         <div class="settings-view">
             <h1 class="settings-title">Impostazioni</h1>
 

@@ -324,12 +324,16 @@ export async function create_event(datetime, title, description, house_url, crea
         const timestamp = new Date().toISOString();
         const rows = sql`
             INSERT INTO events (datetime, title, description, house_url, creator, timestamp)
-            VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator}, ${timestamp});
+            VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator}, ${timestamp})
+            RETURNING *;
         `;
+
+        const [event] = rows;
 
         return {
             success: true,
-            messagge: 'Evento creato con successo'
+            messagge: 'Evento creato con successo',
+            event
         };
     } catch (error) {
         return {

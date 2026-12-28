@@ -10,7 +10,9 @@ import {
     login,
     create_room,
     delete_room,
-    get_rooms
+    get_rooms, 
+    create_event,
+    get_events
 } from './db.js';
 
 // node.js modules 
@@ -328,6 +330,41 @@ export default async function handler(req, res) {
             return;
         }
         
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
+        res.end(JSON.stringify(response));
+        return;
+    }
+    
+    // crea un evento (POST /api/create_event)
+    if (method === 'POST' && path === '/create_event') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', async () => {
+            try {
+                const { datetime, title, description, house_url, creator } = JSON.parse(body);
+                const response = await create_event(datetime, title, description, house_url, creator);
+                const status = response.success ? 201 : 500;
+                res.writeHead(status, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
+                res.end(JSON.stringify(response));
+            } catch (err) {
+                res.writeHead(400, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });    
+                res.end(JSON.stringify({error: 'JSON non valido'}));
+            }
+        });
+        return;
+    }
+
+    // Recupera tutti gli eventi (GET /api/get_events?house_url)
+    if (method === 'GET' && path === '/get_events') {
+        const house_url = parsed_url.query.house_url;
+        const response = await get_events(house_url);
+        
+        if (!response.success) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
+            res.end(JSON.stringify({error: response.error}));
+            return;
+        }
+
         res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
         res.end(JSON.stringify(response));
         return;
