@@ -4,15 +4,14 @@ import { renderLogin } from "./views/login.js";
 import { renderRegister } from "./views/register.js";
 import { renderOnboarding } from "./views/onboarding.js";
 import { renderSettings } from "./views/settings.js";
+import { renderCalendar } from "./views/calendar.js";
 import { renderNotFound } from "./views/utils/notFound.js";
 import { PROXY_URL } from './views/utils/utils.js';
-
-// Creare le icone in .png 192x192 e 512x512
 
 const routes = {
     dashboard: renderDashboard,
     spesa_costi: renderSpeseCosti,
-    calendario: null,
+    calendario: renderCalendar,
     impostazioni: renderSettings,
     login: renderLogin,
     register: renderRegister,
@@ -41,10 +40,9 @@ async function router() {
     }
 
     // Attiva/Disattiva la nav in caso di schermate di login/register
-    if (hiddenNavRoutes.includes(route))
-        document.body.classList.add('hide-navbar', 'auth-page');
-    else 
+    if (!hiddenNavRoutes.includes(route)) {
         document.body.classList.remove('hide-navbar', 'auth-page');
+    }
 
     // Controllo dell'autenticazione, se il proxy da 401 rifare login
     if (!isAuthRoute) {

@@ -297,3 +297,44 @@ export async function get_rooms(house_url) {
         };
     }
 }
+
+//** TODO: Creare la tabella events: id datetime title descritpion house_url creator timestamp*/
+export async function get_events(house_url) {
+    try {
+        const rows = await sql`
+            SELECT *
+            FROM events
+            WHERE house_url = ${house_url};
+        `;
+
+        return {
+            success: true,
+            events: rows
+        };
+    } catch (error) {
+        return {
+            success: false,
+            error: error.message
+        };
+    }
+}
+
+export async function create_event(datetime, title, description, house_url, creator) {
+    try {
+        const timestamp = new Date().toISOString();
+        const rows = sql`
+            INSERT INTO events (datetime, title, description, house_url, creator, timestamp)
+            VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator}, ${timestamp});
+        `;
+
+        return {
+            success: true,
+            messagge: 'Evento creato con successo'
+        };
+    } catch (error) {
+        return {
+            success: false,
+            error: error.message
+        };
+    }
+}
