@@ -321,10 +321,9 @@ export async function get_events(house_url) {
 
 export async function create_event(datetime, title, description, house_url, creator) {
     try {
-        const timestamp = new Date().toISOString();
         const rows = sql`
-            INSERT INTO events (datetime, title, description, house_url, creator, timestamp)
-            VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator}, ${timestamp})
+            INSERT INTO events (datetime, title, description, house_url, creator)
+            VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator})
             RETURNING *;
         `;
 
