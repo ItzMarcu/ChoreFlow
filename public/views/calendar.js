@@ -88,7 +88,7 @@ export function renderCalendar() {
 
         /** Chiama la proxy */
         // POST api/create_event
-        const response = await fetch(`${{PROXY_URL}}/api/create_event`, {
+        const response = await fetch(`${PROXY_URL}/api/create_event`, {
             method: 'POST',
             credentials: 'include',
             headers: {
