@@ -98,7 +98,7 @@ export function renderCalendar() {
 
         /** Chiama la proxy */
         // POST api/create_event
-        const response = await fetch(`${PROXY_URL}/api/create_event`, {
+        const response = await fetch(`${PROXY_URL}/api/create_event`, { 
             method: 'POST',
             credentials: 'include',
             headers: {
@@ -110,7 +110,8 @@ export function renderCalendar() {
                 description: description, 
                 house_url: localStorage.getItem('house_url'),
                 creator: creator,
-            })
+            }),
+            signal: AbortSignal.timeout(5000) // timeout
         });
 
         if (!response.ok) {     
@@ -133,7 +134,7 @@ export function renderCalendar() {
             id: rawEvent.id,
             title: rawEvent.title, 
             description: rawEvent.description ?? '',
-            date: rawEvent.datetime, // "2026-11-11"
+            date: rawEvent.datetime ?? '30-12-9999', 
             house_url: rawEvent.house_url,
             creator: rawEvent.creator,
             createdAt: new Date(rawEvent.timestamp)
@@ -177,7 +178,7 @@ export function renderCalendar() {
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
-        const { date, title, description = '', creator } = event;
+        const { date, title, description = '', creator } = event; // usare creator per determinare chi puo eliminarla
         console.log(date); // da eliminare
         const [ y, m, d ] = date.slice(0,10).split('-'); // test
 
