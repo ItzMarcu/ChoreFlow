@@ -140,6 +140,8 @@ export function renderCalendar() {
             createdAt: new Date(rawEvent.timestamp)
         };
 
+        // TODO: Svuotare tutti i campi!
+
         updateList(event);
         dom.querySelector('.toast').classList.remove('hidden');
         dom.querySelector('#info').innerHTML = 'Evento creato con successo!';
@@ -180,11 +182,14 @@ export function renderCalendar() {
     function updateList(event) {
         const { date, title, description = '', creator } = event; // usare creator per determinare chi puo eliminarla
         console.log(date); // da eliminare
-        const [ y, m, d ] = date.slice(0,10).split('-'); // test
+        const [d, m, y] = parts[0].length === 4
+        ? [parts[2], parts[1], parts[0]]
+        : parts;
+        //const [ y, m, d ] = date.slice(0,10).split('-'); // la stringa non viene ricevuta
 
         const eventTemplate = `
             <div class="event-card">
-                <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToStringConverter.m} </p>
+                <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToStringConverter['m']} </p> </div>
                 <div class="event-card-content>
                     <p class="event-card-content-title"> ${title} </p>
                     <p class= "event-card-content-description"> ${description} </p>
