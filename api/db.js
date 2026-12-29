@@ -327,7 +327,7 @@ export async function create_event(datetime, title, description, house_url, crea
             RETURNING *;
         `;
 
-        const [event] = rows;
+        const event = rows; // provando a sistemare 'rows is not iterable' error
 
         return {
             success: true,
