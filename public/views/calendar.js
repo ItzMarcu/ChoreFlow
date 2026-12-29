@@ -197,8 +197,8 @@ export function renderCalendar() {
                 </div>
             </div>
         `;
-        
-        dom.querySelector('.events-container').insertAdjacentElement('afterbegin', eventTemplate);
+
+        dom.querySelector('.events-container').insertAdjacentHTML('afterbegin', eventTemplate);
     }
 
     return dom;
