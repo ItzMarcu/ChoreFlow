@@ -182,6 +182,7 @@ export function renderCalendar() {
     function updateList(event) {
         const { date, title, description = '', creator } = event; // usare creator per determinare chi puo eliminarla
         console.log(date); // da eliminare
+        const parts = date.slice(0, 10).split('-');
         const [d, m, y] = parts[0].length === 4
         ? [parts[2], parts[1], parts[0]]
         : parts;
