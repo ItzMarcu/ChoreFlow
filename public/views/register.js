@@ -2,7 +2,7 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderRegister() {
     const dom = document.createElement('div');
-    dom.innerHTML = html`
+    dom.innerHTML = `
         <h1>ChoreFlow</h1>
         <form>
             <div class="auth-container">

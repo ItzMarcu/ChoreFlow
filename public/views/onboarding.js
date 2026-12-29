@@ -2,7 +2,7 @@ import { PROXY_URL } from "./utils/utils.js";
 
 export function renderOnboarding() {
     const dom = document.createElement('div');
-    dom.innerHTML = html`
+    dom.innerHTML = `
         <div id="onboarding-step-choice">
             <h1>Benvenuto su ChoreFlow!</h1>
             <h2>Per iniziare a organizzare le faccende hai bisogno di una casa</h2>

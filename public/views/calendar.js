@@ -3,7 +3,7 @@ import { sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
     const dom = document.createElement('div');
-    dom.innerHTML = html`
+    dom.innerHTML = `
         <div class="events-container">
             <!-- Esempio di event-card 
             <div class="event-card">
