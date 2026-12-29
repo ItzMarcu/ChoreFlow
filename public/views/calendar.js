@@ -178,6 +178,7 @@ export function renderCalendar() {
     /** Inserisce nel dom un evento */
     function updateList(event) {
         const { date, title, description = '', creator } = event;
+        console.log(date); // da eliminare
         const [ y, m, d ] = date.slice(0,10).split('-'); // test
 
         const eventTemplate = `
