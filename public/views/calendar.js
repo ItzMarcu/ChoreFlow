@@ -60,7 +60,7 @@ export function renderCalendar() {
 
         const title = dom.querySelector('#event-title').value.trim() ?? '';
         const description = dom.querySelector('#event-description').value.trim() ?? '';
-        const date = dom.requestFullscreen('#event-date').value.trim() ?? '';
+        const date = dom.querySelector('#event-date').value.trim() ?? '';
         
         if (!title || !description || !date) {
             dom.querySelector('.toast').classList.remove('hidden');
@@ -131,6 +131,14 @@ export function renderCalendar() {
         console.info('Evento creato correttamente');
     
     });
+
+    /** Quando si preme il tasto indietro */
+    dom.querySelector('#back').addEventListener('click', (e) => {
+        dom.querySelector('.rooms-settings-creation-modal').classList.add('hidden');
+        return;
+    });
+
+
 
     /** ================== UTILS ================= */
     function updateList(event) {
