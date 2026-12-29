@@ -321,13 +321,13 @@ export async function get_events(house_url) {
 
 export async function create_event(datetime, title, description, house_url, creator) {
     try {
-        const rows = sql`
+        const rows = await sql`
             INSERT INTO events (datetime, title, description, house_url, creator)
             VALUES (${datetime}, ${title}, ${description}, ${house_url}, ${creator})
             RETURNING *;
         `;
 
-        const event = rows; // provando a sistemare 'rows is not iterable' error
+        const event = rows; 
 
         return {
             success: true,
