@@ -1,6 +1,7 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
+
     const dom = document.createElement('div');
     dom.innerHTML = `
         <div class="events-container">
@@ -20,8 +21,9 @@ export function renderCalendar() {
             <div class="rooms-settings-modal-create-room creation">
                 <button type="button" id="create-event">Aggiungi un evento +</button> 
             </div>
-
-            <div class="rooms-settings-creation-modal hidden">
+        </div>
+        
+        <div class="rooms-settings-creation-modal hidden">
             <h3>Aggiungi un nuovo evento</h3>
             <p class="settings-item-desc">Potrai modificare i dettagli in seguito</p>
             <div class="create-house-confirmation">
@@ -39,11 +41,10 @@ export function renderCalendar() {
                     <button type="button" id="confirm-event-creation">Crea evento!</button>
                 </div>
             </div>
-
-            <div class="toast hidden">
-                <p id="info"></p>
-            </div>
         </div>
+
+        <div class="toast hidden">
+            <p id="info"></p>
         </div>
     `;
 
@@ -115,8 +116,19 @@ export function renderCalendar() {
             return;
         }  
 
-        const event = (await response.json()).event;
-        console.log(event);
+        const data = await response.json();
+        const rawEvent = Array.isArray(data) ? data[0] : (data.event ?? data);
+        if (!rawEvent) { console.warn('Evento mancante nella risposta'); return; }
+        
+        const event = {
+            id: rawEvent.id,
+            title: rawEvent.title, 
+            description: rawEvent.description ?? '',
+            date: rawEvent.datetime, // "2026-11-11"
+            house_url: rawEvent.house_url,
+            creator: rawEvent.creator,
+            createdAt: new Date(rawEvent.timestamp)
+        };
 
         // updateList(event);
         dom.querySelector('.toast').classList.remove('hidden');
@@ -137,11 +149,39 @@ export function renderCalendar() {
         return;
     });
 
-
-
     /** ================== UTILS ================= */
+    /** Converte da numero a nome del mese */
+    const monthNumberToStringConverter = {
+        "01": "Gennaio",
+        "02": "Febbraio",
+        "03": "Marzo", 
+        "04": "Aprile",
+        "05": "Maggio", 
+        "06": "Giugno",
+        "07": "Luglio", 
+        "08": "Agosto", 
+        "09": "Settembre", 
+        "10": "Ottobre", 
+        "11": "Novembre",
+        "12": "Dicembre"
+    };
+    
+    /** Inserisce nel dom un evento */
     function updateList(event) {
+        const { date, title, description = '', creator } = event;
+        const [ y, m, d ] = date.split('-');
 
+        const eventTemplate = `
+            <div class="event-card">
+                <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToStringConverter.m} </p>
+                <div class="event-card-content>
+                    <p class="event-card-content-title"> ${title} </p>
+                    <p class= "event-card-content-description"> ${description} </p>
+                </div>
+            </div>
+        `;
+        
+        dom.querySelector('.events-container').insertAdjacentElement('afterbegin', eventTemplate);
     }
 
     return dom;
