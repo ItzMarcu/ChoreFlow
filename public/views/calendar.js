@@ -1,5 +1,5 @@
-import { PROXY_URL } from "./utils/utils.js";
-import { sleep } from "./utils/utils.js";
+import PROXY_URL from "./utils/utils.js";
+import sleep from "./utils/utils.js";
 
 export function renderCalendar() {
     const dom = document.createElement('div');
