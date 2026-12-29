@@ -103,7 +103,9 @@ export function renderCalendar() {
             })
         });
 
-        if (!response.ok) {
+        if (!response.ok) {     
+            console.log((await response.json()).error); // da eliminare in prod
+
             dom.querySelector('.toast').classList.remove('hidden');
             dom.querySelector('#info').innerHTML = "Errore durante la creazione dell'evento";
 
@@ -115,7 +117,7 @@ export function renderCalendar() {
             return;
         }  
 
-        const event = response.event;
+        const event = (await response.json()).event;
         console.log(event);
 
         // updateList(event);
