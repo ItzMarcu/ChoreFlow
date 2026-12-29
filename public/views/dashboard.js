@@ -5,7 +5,7 @@ export function renderDashboard() {
     const room_shift = "";
 
     const dom = document.createElement('div');
-    dom.innerHTML = `
+    dom.innerHTML = html`
             <div class="greet">
                 <h1>Ciao, ${user_name}</h1>
                 <h3>Questa settimana devi pulire: <strong>${room_shift}</strong></h3>

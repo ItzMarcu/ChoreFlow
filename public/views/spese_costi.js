@@ -4,7 +4,7 @@ export function renderSpeseCosti() {
     const house_name = "";
 
     const dom = document.createElement('div');
-    dom.innerHTML = `
+    dom.innerHTML = html`
             <div class="overview">
                 <h1>${user_name}</h1>
                 <h3>Devi <strong>10€</strong> a [nome]</h3>
