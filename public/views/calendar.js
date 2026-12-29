@@ -4,6 +4,7 @@ export function renderCalendar() {
 
     const dom = document.createElement('div');
     dom.innerHTML = `
+        <h1 class="setting-title"> Eventi </h1>
         <div class="events-container">
             <!-- Esempio di event-card 
             <div class="event-card">
