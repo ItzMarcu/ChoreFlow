@@ -58,11 +58,19 @@ export function renderCalendar() {
     dom.querySelector('#confirm-event-creation').addEventListener('click', async (e) => {
         e.preventDefault();
 
+        dom.querySelector('#confirm-event-creation').disabled = true;
+        dom.querySelector('#confirm-event-creation').opacity = '0.7';
+        dom.querySelector('#confirm-event-creation').textContent = "Creando l'evento";
+
         const title = dom.querySelector('#event-title').value.trim() ?? '';
         const description = dom.querySelector('#event-description').value.trim() ?? '';
         const date = dom.querySelector('#event-date').value.trim() ?? '';
         
         if (!title || !description || !date) {
+            dom.querySelector('#confirm-event-creation').disabled = false;
+            dom.querySelector('#confirm-event-creation').opacity = '1';
+            dom.querySelector('#confirm-event-creation').textContent = "Crea evento!";
+
             dom.querySelector('.toast').classList.remove('hidden');
             dom.querySelector('#info').innerHTML = 'Tutti i campi devono essere compilati';
 
@@ -130,7 +138,7 @@ export function renderCalendar() {
             createdAt: new Date(rawEvent.timestamp)
         };
 
-        // updateList(event);
+        updateList(event);
         dom.querySelector('.toast').classList.remove('hidden');
         dom.querySelector('#info').innerHTML = 'Evento creato con successo!';
 
@@ -140,7 +148,7 @@ export function renderCalendar() {
         dom.querySelector('#info').innerHTML = '';
 
         console.info('Evento creato correttamente');
-    
+        
     });
 
     /** Quando si preme il tasto indietro */
