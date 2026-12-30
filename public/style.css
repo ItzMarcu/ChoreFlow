@@ -1494,6 +1494,88 @@ h1 + h2 {
 }
 
 /* ==========================================================================
+   Event Card
+   ========================================================================== */
+.event-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background: rgba(18, 24, 15, 0.85);
+  border: 1px solid var(--border-card, rgba(232, 242, 225, 0.14));
+  border-radius: var(--radius-md, 14px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.event-card:hover {
+  border-color: rgba(150, 205, 99, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Colonna sinistra: giorno grande + mese piccolo */
+.event-card-date {
+  flex: 0 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(232, 242, 225, 0.16); /* linea verticale */
+  font-family: var(--font-heading, 'Inter', sans-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-secondary, #96cd63);
+  text-align: center;
+}
+
+.event-card-date-month {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(232, 242, 225, 0.65);
+}
+
+/* Colonna destra: titolo + descrizione */
+.event-card-content {
+  flex: 1;
+  min-width: 0; /* evita overflow con testi lunghi */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-card-content-title {
+  margin: 0;
+  font-family: var(--font-heading, 'Inter', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text, #e8f2e1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-card-content-description {
+  margin: 0;
+  font-family: var(--font-heading, 'Inter', sans-serif);
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(232, 242, 225, 0.68);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
    Toast Notification (Login / Register)
    ========================================================================== */
 .toast {
