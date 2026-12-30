@@ -3,11 +3,6 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 let deleteListenerBound = false; 
 
 export function renderCalendar() {
-    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
-        .then(events => { events.forEach(e => { updateList(e); }); })
-        .catch(error => { console.error(error); });
-
-    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
     
     const dom = document.createElement('div');
     dom.innerHTML = `
@@ -168,7 +163,12 @@ export function renderCalendar() {
         return;
     });
 
-    /** ================== UTILS ================= */
+    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
+        .then(events => { events.forEach(e => { updateList(e); }); })
+        .catch(error => { console.error(error); });
+
+    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
+
     /** Converte da numero a nome del mese */
     const monthNumberToMonthNameConverter = {
         "01": "Gennaio",
