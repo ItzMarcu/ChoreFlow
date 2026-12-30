@@ -304,7 +304,8 @@ export async function get_events(house_url) {
         const rows = await sql`
             SELECT *
             FROM events
-            WHERE house_url = ${house_url};
+            WHERE house_url = ${house_url}
+            ORDER BY datetime ASC, id ASC;
         `;
 
         return {
