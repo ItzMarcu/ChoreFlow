@@ -3,7 +3,8 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 export function renderCalendar() {
     // TODO: recupero iniziale di tutti gli eventi dal db e salvarli in localStorage
     getEvents(localStorage.getItem('house_url'))
-        .then(events => {console.log(events);});
+        .then(events => {console.log(events);})
+        .cathc(error => {console.error(error)});
     
     const dom = document.createElement('div');
     dom.innerHTML = `
@@ -228,7 +229,7 @@ export function renderCalendar() {
             return;
         }
 
-        return Array.isArray(data.events) ?? data.events ?? []; // da controllare questa riga 
+        return data.events;
     }
 
     return dom;
