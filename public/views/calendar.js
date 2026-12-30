@@ -203,7 +203,7 @@ export function renderCalendar() {
         `;
         
         // Controlla se events_list continene eventTemplate nel localStorage per deduplica
-        let events_list = JSON.parse(localStorage.getItem('events_list') || []);
+        let events_list = JSON.parse(localStorage.getItem('events_list')) || [];
         if (!events_list.includes(eventTemplate)) { 
             events_list.push(eventTemplate);
             localStorage.setItem('events_list', JSON.stringify(events_list));
