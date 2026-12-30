@@ -183,7 +183,7 @@ export function renderCalendar() {
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
-        const { date, title, description = '', creator } = event; 
+        const { date = '99-99-9999', title, description = '', creator } = event; 
         console.log(typeof date);
         const parts = date.slice(0, 10).split('-');
         const [d, m, y] = parts[0].length === 4
