@@ -8,6 +8,9 @@ import { renderCalendar } from "./views/calendar.js";
 import { renderNotFound } from "./views/utils/notFound.js";
 import { PROXY_URL } from './views/utils/utils.js';
 
+// ChoreFlow [v1] - All base feature must be working
+// Author: Andrea Marcucci 
+
 const routes = {
     dashboard: renderDashboard,
     spesa_costi: renderSpeseCosti,
