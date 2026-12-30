@@ -2,6 +2,9 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
     // TODO: recupero iniziale di tutti gli eventi dal db e salvarli in localStorage
+    getEvents(localStorage.getItem('house_url'))
+        .then(events => {console.log(events);});
+    
     const dom = document.createElement('div');
     dom.innerHTML = `
         <h1 class="setting-title"> Eventi </h1>
