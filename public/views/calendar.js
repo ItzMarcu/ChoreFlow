@@ -1,9 +1,13 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
+let deleteListenerBound = false; 
+
 export function renderCalendar() {
     getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
         .then(events => { events.forEach(e => { updateList(e); }); })
         .catch(error => { console.error(error); });
+
+    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
     
     const dom = document.createElement('div');
     dom.innerHTML = `
@@ -183,21 +187,32 @@ export function renderCalendar() {
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
-        const { datetime, title, description = '', creator } = event; 
+        const { id, datetime, title, description = '', creator } = event; 
         const parts = datetime.slice(0, 10).split('-');
         const [d, m, y] = parts[0].length === 4
         ? [parts[2], parts[1], parts[0]]
         : parts;
         
-        // TODO: sistemare gli undefined
-        // capire come usare creator
+        const deleteButton = String(localStorage.getItem('name')) === String(creator) ? html`
+                <button type="button" class="event-card-delete" aria-label="Elimina evento">
+                    <!-- icona SVG cestino -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M3 6h18" />
+                      <path d="M8 6V4h8v2" />
+                      <path d="M19 6l-1 14H6L5 6" />
+                      <path d="M10 11v6M14 11v6" />
+                    </svg>
+                </button>
+            ` : '';
+
         const eventTemplate = `
-            <div class="event-card" creator="${creator}">
+            <div class="event-card" creator="${creator}" event_id="${id}">
                 <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToMonthNameConverter[m]} </p> </div>
                 <div class="event-card-content>
                     <p class="event-card-content-title"> ${title} </p>
                     <p class= "event-card-content-description"> ${description} </p>
                 </div>
+                ${deleteButton}
             </div>
         `;
         
@@ -236,6 +251,56 @@ export function renderCalendar() {
         }
 
         return data.events; 
+    }
+
+    /** =========== UTILS =========== */
+    function initDeleteEventButtonListener() {
+        if (deleteListenerBound) { return; }
+        dom.querySelector('events-container').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const deleteButton = e.target.closest('.event-card-delete');
+            if (!deleteButton) { return; }
+
+            const card = deleteButton.closest('.event-card');
+            const eventId = card?.getAttribute('event_id');
+            if (!card || !eventId) { return; }
+
+            // Cancella l'evento:
+            const response = await fetch(`${PROXY_URL}/api/delete_event`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    id: eventId,
+                    house_url: localStorage.getItem(house_url)
+                })
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                dom.querySelector('.toast').classList.remove('hidden');
+                dom.querySelector('#info').innerHTML = "Errore durante l'eliminazione dell'evento";
+
+                await sleep(3500);
+
+                dom.querySelector('.toast').classList.add('hidden');
+                dom.querySelector('#info').innerHTML = '';
+
+                return;
+            }
+
+            dom.querySelector('.toast').classList.remove('hidden');
+            dom.querySelector('#info').innerHTML = 'Evento eliminato con successo';
+            
+            await sleep(3500);
+
+            dom.querySelector('.toast').classList.add('hidden');
+            dom.querySelector('#info').innerHTML = '';
+
+            console.info('Evento eliminato con successo');
+        });
     }
 
     return dom;

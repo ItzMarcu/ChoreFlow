@@ -12,7 +12,8 @@ import {
     delete_room,
     get_rooms, 
     create_event,
-    get_events
+    get_events,
+    delete_event
 } from './db.js';
 
 // node.js modules 
@@ -367,6 +368,25 @@ export default async function handler(req, res) {
 
         res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
         res.end(JSON.stringify(response));
+        return;
+    }
+
+    // Elimina un evento dati id e house_url (POST /api/delete_event)
+    if (method === 'POST' && path === '/delete_event') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', async () => {
+            try {
+                const { id, house_url } = JSON.parse(body);
+                const response = await delete_event(id, house_url);
+                const status = response.status ? 204 : 500;
+                res.writeHead(status, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
+                res.end(JSON.stringify(response));
+            } catch (err) {
+                res.writeHead(400, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });    
+                res.end(JSON.stringify({error: 'JSON non valido'}));
+            }
+        });
         return;
     }
 
