@@ -3,7 +3,7 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 let deleteListenerBound = false; 
 
 export function renderCalendar() {
-    
+
     const dom = document.createElement('div');
     dom.innerHTML = `
         <h1 class="setting-title"> Eventi </h1>
@@ -253,10 +253,7 @@ export function renderCalendar() {
         return data.events; 
     }
 
-    return dom;
-}
-
-/** =========== UTILS =========== */
+    /** =========== UTILS =========== */
     function initDeleteEventButtonListener() {
         if (deleteListenerBound) { return; }
         dom.querySelector('events-container').addEventListener('click', async (e) => {
@@ -305,3 +302,6 @@ export function renderCalendar() {
             console.info('Evento eliminato con successo');
         });
     }
+
+    return dom;
+}
