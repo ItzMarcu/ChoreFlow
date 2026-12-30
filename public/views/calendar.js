@@ -163,12 +163,6 @@ export function renderCalendar() {
         return;
     });
 
-    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
-        .then(events => { events.forEach(e => { updateList(e); }); })
-        .catch(error => { console.error(error); });
-
-    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
-
     /** Converte da numero a nome del mese */
     const monthNumberToMonthNameConverter = {
         "01": "Gennaio",
@@ -184,6 +178,12 @@ export function renderCalendar() {
         "11": "Novembre",
         "12": "Dicembre"
     };
+
+    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
+        .then(events => { events.forEach(e => { updateList(e); }); })
+        .catch(error => { console.error(error); });
+
+    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
