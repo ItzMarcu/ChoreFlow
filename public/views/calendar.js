@@ -1,10 +1,9 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
-    // TODO: recupero iniziale di tutti gli eventi dal db e salvarli in localStorage
-    getEvents(localStorage.getItem('house_url'))
-        .then(events => {console.log(events);})
-        .catch(error => {console.error(error)});
+    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
+        .then(events => { events.forEeach(e => { updateList(e); }); })
+        .catch(error => { console.error(error); });
     
     const dom = document.createElement('div');
     dom.innerHTML = `
@@ -167,7 +166,7 @@ export function renderCalendar() {
 
     /** ================== UTILS ================= */
     /** Converte da numero a nome del mese */
-    const monthNumberToStringConverter = {
+    const monthNumberToMonthNameConverter = {
         "01": "Gennaio",
         "02": "Febbraio",
         "03": "Marzo", 
@@ -192,21 +191,28 @@ export function renderCalendar() {
         
         // TODO: sistemare gli undefined
         // capire come usare creator
-        // aggiungerlo al localStorage
         const eventTemplate = `
             <div class="event-card" creator="${creator}">
-                <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToStringConverter['m']} </p> </div>
+                <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToMonthNameConverter[m]} </p> </div>
                 <div class="event-card-content>
                     <p class="event-card-content-title"> ${title} </p>
                     <p class= "event-card-content-description"> ${description} </p>
                 </div>
             </div>
         `;
+        
+        // Controlla se events_list continene eventTemplate nel localStorage per deduplica
+        let events_list = JSON.parse(localStorage.getItem('events_list') || []);
+        if (!events_list.includes(eventTemplate)) { 
+            events_list.push(eventTemplate);
+            localStorage.setItem('events_list', JSON.stringify(events_list));
+        }
 
         dom.querySelector('.events-container').insertAdjacentHTML('afterbegin', eventTemplate);
     }
 
     /** Recupera tutti gli eventi dato un house_url*/
+    // Restituisce un Array
     async function getEvents(house_url) {
         const response = await fetch(`${PROXY_URL}/api/get_events?house_url=${house_url}`, {
             method: 'GET',
@@ -229,7 +235,7 @@ export function renderCalendar() {
             return;
         }
 
-        return data.events;
+        return data.events; 
     }
 
     return dom;
