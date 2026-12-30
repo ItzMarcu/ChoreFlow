@@ -2,7 +2,7 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
     getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
-        .then(events => { console.log(typeof events); console.log(events); events.forEeach(e => { updateList(e); }); })
+        .then(events => { events.forEach(e => { updateList(e); }); })
         .catch(error => { console.error(error); });
     
     const dom = document.createElement('div');
