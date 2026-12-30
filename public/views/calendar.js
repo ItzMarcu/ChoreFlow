@@ -229,7 +229,7 @@ export function renderCalendar() {
             return;
         }
 
-        return data.events;
+        return data.events[0];
     }
 
     return dom;
