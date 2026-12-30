@@ -232,10 +232,10 @@ export function renderCalendar() {
             dom.querySelector('.toast').classList.add('hidden');
             dom.querySelector('#info').innerHTML = '';
 
-            return;
+            return [];
         }
 
-        return Array.from(data.events); 
+        return Array.isArray(data.events) ? data.events : []; 
     }
 
     return dom;
