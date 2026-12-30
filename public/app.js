@@ -11,11 +11,6 @@ import { PROXY_URL } from './views/utils/utils.js';
 // ChoreFlow [v1] - All base feature must be working
 // Author: Andrea Marcucci 
 
-document.addEventListener('DOMContentLoaded', () => {
-    window.addEventListener('hashchange', router);
-    router();
-});
-
 const routes = {
     dashboard: renderDashboard,
     spesa_costi: renderSpeseCosti,
@@ -77,6 +72,9 @@ async function router() {
     else 
         window.location.hash = '#notfound';
 }
+
+window.addEventListener('hashchange', router);
+router(); // main
 
 // Ping al proxy per verificare la validità del token
 async function checkAuth() {
