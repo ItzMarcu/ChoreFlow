@@ -235,7 +235,7 @@ export function renderCalendar() {
             return [];
         }
 
-        return Array.isArray(data.events) ? data.events : []; 
+        return Array.isArray(data.events) ? data.events : ['non da errore in getEvents()']; 
     }
 
     return dom;
