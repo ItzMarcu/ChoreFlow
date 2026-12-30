@@ -1,7 +1,7 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
 export function renderCalendar() {
-
+    // TODO: recupero iniziale di tutti gli eventi dal db e salvarli in localStorage
     const dom = document.createElement('div');
     dom.innerHTML = `
         <h1 class="setting-title"> Eventi </h1>
@@ -180,16 +180,17 @@ export function renderCalendar() {
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
-        const { date, title, description = '', creator } = event; // usare creator per determinare chi puo eliminarla
-        console.log(date); // da eliminare
+        const { date, title, description = '', creator } = event; 
         const parts = date.slice(0, 10).split('-');
         const [d, m, y] = parts[0].length === 4
         ? [parts[2], parts[1], parts[0]]
         : parts;
-        //const [ y, m, d ] = date.slice(0,10).split('-'); // la stringa non viene ricevuta
-
+        
+        // TODO: sistemare gli undefined
+        // capire come usare creator
+        // aggiungerlo al localStorage
         const eventTemplate = `
-            <div class="event-card">
+            <div class="event-card" creator="${creator}">
                 <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToStringConverter['m']} </p> </div>
                 <div class="event-card-content>
                     <p class="event-card-content-title"> ${title} </p>
@@ -199,6 +200,32 @@ export function renderCalendar() {
         `;
 
         dom.querySelector('.events-container').insertAdjacentHTML('afterbegin', eventTemplate);
+    }
+
+    /** Recupera tutti gli eventi dato un house_url*/
+    async function getEvents(house_url) {
+        const response = await fetch(`${PROXY_URL}/api/get_events?house_url=${house_url}`, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            dom.querySelector('.toast').classList.remove('hidden');
+            dom.querySelector('#info').innerHTML = data.error;
+
+            await sleep(3500);
+
+            dom.querySelector('.toast').classList.add('hidden');
+            dom.querySelector('#info').innerHTML = '';
+
+            return;
+        }
+
+        return Array.isArray(data.events) ?? data.events ?? []; // da controllare questa riga 
     }
 
     return dom;
