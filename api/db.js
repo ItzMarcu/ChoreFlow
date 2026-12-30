@@ -305,7 +305,7 @@ export async function get_events(house_url) {
             SELECT *
             FROM events
             WHERE house_url = ${house_url}
-            ORDER BY datetime ASC;
+            ORDER BY datetime DESC;
         `;
 
         return {
