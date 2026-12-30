@@ -253,7 +253,10 @@ export function renderCalendar() {
         return data.events; 
     }
 
-    /** =========== UTILS =========== */
+    return dom;
+}
+
+/** =========== UTILS =========== */
     function initDeleteEventButtonListener() {
         if (deleteListenerBound) { return; }
         dom.querySelector('events-container').addEventListener('click', async (e) => {
@@ -302,6 +305,3 @@ export function renderCalendar() {
             console.info('Evento eliminato con successo');
         });
     }
-
-    return dom;
-}
