@@ -184,6 +184,7 @@ export function renderCalendar() {
     /** Inserisce nel dom un evento */
     function updateList(event) {
         const { date, title, description = '', creator } = event; 
+        console.log(typeof date);
         const parts = date.slice(0, 10).split('-');
         const [d, m, y] = parts[0].length === 4
         ? [parts[2], parts[1], parts[0]]
@@ -235,7 +236,7 @@ export function renderCalendar() {
             return [];
         }
 
-        return Array.isArray(data.events) ? data.events : ['non da errore in getEvents()']; 
+        return data.events; 
     }
 
     return dom;
