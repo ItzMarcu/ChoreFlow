@@ -4,7 +4,7 @@ export function renderCalendar() {
     // TODO: recupero iniziale di tutti gli eventi dal db e salvarli in localStorage
     getEvents(localStorage.getItem('house_url'))
         .then(events => {console.log(events);})
-        .cathc(error => {console.error(error)});
+        .catch(error => {console.error(error)});
     
     const dom = document.createElement('div');
     dom.innerHTML = `
