@@ -292,9 +292,8 @@ export function renderCalendar() {
 
         // ================== DEBUG ==================
         // testando se viene cliccato l'<SVG>
-        dom.querySelector('svg').addEventListener('click', (e) => {
-            e.preventDefault();
-            console.log('Hai premuto SVG');
+        dom.querySelector('.events-container').addEventListener('click', (e) => {
+            console.log(`target: ${e.target}, btn: ${e.target.closest('.event-card-delete')}`);
         });
 
         dom.querySelector('.events-container').appendChild(card);
