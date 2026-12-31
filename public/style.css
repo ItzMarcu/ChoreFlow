@@ -1593,6 +1593,7 @@ h1 + h2 {
 .event-card-delete svg {
   display: block;
   background: transparent;
+  pointer-events: none;
 }
 
 .event-card-delete:hover,
