@@ -239,6 +239,9 @@ export function renderCalendar() {
             const cardId = card.querySelector('.event-card-delete').getAttribute('event_id');
             const house_url = localStorage.getItem('house_url');
 
+            // ELiminare
+            console.log("Pulsante premuto")
+
             const response = await fetch(`${PROXY_URL}/api/delete_event`, {
                 method: 'POST',
                 credentials: 'include',
@@ -250,6 +253,9 @@ export function renderCalendar() {
                     house_url: house_url
                 })
             });
+
+            // Eliminare 
+            console.log("Chiamata fatta");
 
             const deleteButton = card.querySelector('.event-card-delete');
             deleteButton.disabled = true;
