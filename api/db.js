@@ -328,7 +328,7 @@ export async function create_event(datetime, title, description, house_url, crea
             RETURNING *;
         `;
 
-        const event = rows; 
+        const event = rows[0]; 
 
         return {
             success: true,
