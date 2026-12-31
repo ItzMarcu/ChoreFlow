@@ -149,8 +149,12 @@ export function renderCalendar() {
 
         dom.querySelector('.rooms-settings-creation-modal').classList.add('hidden'); 
 
+        console.log('Sono a 152');
+
         updateList(event);
         window.location.reload();
+
+        console.log('SOno a 157')
 
         dom.querySelector('.toast').classList.remove('hidden');
         dom.querySelector('#info').innerHTML = 'Evento creato con successo!';
@@ -284,7 +288,6 @@ export function renderCalendar() {
         });
 
         dom.querySelector('.events-container').appendChild(card);
-        //dom.querySelector('.events-container').insertAdjacentHTML('afterbegin', eventTemplate);
     }
 
     /** Recupera tutti gli eventi dato un house_url*/
