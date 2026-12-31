@@ -275,7 +275,7 @@ export function renderCalendar() {
             return;
         });
 
-        dom.querySelector('.events-container').appendChild();
+        dom.querySelector('.events-container').appendChild(card);
         //dom.querySelector('.events-container').insertAdjacentHTML('afterbegin', eventTemplate);
     }
 
