@@ -144,6 +144,9 @@ export function renderCalendar() {
 
         // TODO: Svuotare tutti i campi!
         // campi da svuotare titolo, descrizione e data
+        dom.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
 
         updateList(event);
         dom.querySelector('.toast').classList.remove('hidden');
