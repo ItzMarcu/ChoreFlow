@@ -397,16 +397,7 @@ export function renderSettings() {
         localStorage.clear();
         document.body.classList.remove('app-ready');
         document.body.classList.add('is-auth');
-        
-        dom.querySelector('.toast').classList.remove('hidden');
-        dom.querySelector('#info').innerHTML = 'Logout effettuato';
-
         window.location.hash = '#login';
-        await sleep(3500);
-
-        dom.querySelector('.toast').classList.add('hidden');
-        dom.querySelector('#info').innerHTML = '';
-
     });
 
     dom.querySelectorAll('.btn-back').forEach(btn => {
