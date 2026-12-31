@@ -182,8 +182,6 @@ export function renderCalendar() {
     getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
         .then(events => { events.forEach(e => { updateList(e); }); })
         .catch(error => { console.error(error); });
-
-    if (!deleteListenerBound) { initDeleteEventButtonListener(); deleteListenerBound=true; } 
     
     /** Inserisce nel dom un evento */
     function updateList(event) {
