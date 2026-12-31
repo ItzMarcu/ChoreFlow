@@ -398,6 +398,7 @@ export function renderSettings() {
         document.body.classList.remove('app-ready');
         document.body.classList.add('is-auth');
         window.location.hash = '#login';
+        window.location.reload();
     });
 
     dom.querySelectorAll('.btn-back').forEach(btn => {
