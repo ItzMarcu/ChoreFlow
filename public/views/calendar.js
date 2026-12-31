@@ -191,8 +191,9 @@ export function renderCalendar() {
         const [d, m, y] = parts[0].length === 4
         ? [parts[2], parts[1], parts[0]]
         : parts;
-        
-        const deleteButton = String(localStorage.getItem('name')) === String(creator) ? html`
+
+        // Controllare questo if
+        const deleteButton = localStorage.getItem('name') === creator ? `
                 <button type="button" class="event-card-delete" aria-label="Elimina evento">
                     <!-- icona SVG cestino -->
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
