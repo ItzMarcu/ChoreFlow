@@ -223,9 +223,6 @@ export function renderCalendar() {
                 ${deleteButton}
             </div>
         `;
-        
-        // da eliminare
-        console.log(deleteButton); 
 
         /** Controlla se events_list continene eventTemplate nel localStorage per deduplica */
         let events_list = JSON.parse(localStorage.getItem('events_list')) || [];
