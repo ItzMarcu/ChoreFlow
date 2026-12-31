@@ -143,6 +143,7 @@ export function renderCalendar() {
         };
 
         // TODO: Svuotare tutti i campi!
+        // campi da svuotare titolo, descrizione e data
 
         updateList(event);
         dom.querySelector('.toast').classList.remove('hidden');
@@ -221,8 +222,7 @@ export function renderCalendar() {
             localStorage.setItem('events_list', JSON.stringify(events_list));
         }
         
-        // Codice sperimentale
-        const card = document.createElement('div');
+        const card = document.createElement('div').classList.add('fade-in');
         card.innerHTML = eventTemplate;
         card.querySelector('.event-card-delete')?.addEventListener(async (e) => {
             e.preventDefault();
