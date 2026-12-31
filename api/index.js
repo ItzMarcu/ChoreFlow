@@ -379,7 +379,7 @@ export default async function handler(req, res) {
             try {
                 const { id, house_url, creator } = JSON.parse(body);
                 const response = await delete_event(id, house_url, creator);
-                const status = response.status ? 204 : 500;
+                const status = response.success ? 500 : 204;
                 res.writeHead(status, { 'Content-Type': 'application/json', 'Content-Security-Policy': 'default-src `self`; script-src `self`; https://www.choreflow.it' });
                 res.end(JSON.stringify(response));
             } catch (err) {
