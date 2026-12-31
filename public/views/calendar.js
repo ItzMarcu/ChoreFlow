@@ -1,6 +1,6 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
-let deleteListenerBound = false; 
+// Due task alla fine!
 
 export function renderCalendar() {
 
@@ -192,7 +192,7 @@ export function renderCalendar() {
         ? [parts[2], parts[1], parts[0]]
         : parts;
 
-        // Controllare questo if
+        // TODO: Sistemare bug per cui non si vede il tasto elimina (! importante)
         const deleteButton = String(localStorage.getItem('name')) == String(creator) ? `
                 <button type="button" class="event-card-delete" aria-label="Elimina evento">
                     <!-- icona SVG cestino -->
