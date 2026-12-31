@@ -3,7 +3,6 @@ import { PROXY_URL, sleep } from "./utils/utils.js";
 // Due task alla fine!
 
 export function renderCalendar() {
-
     const dom = document.createElement('div');
     dom.innerHTML = `
         <h1 class="setting-title"> Eventi </h1>
@@ -190,10 +189,6 @@ export function renderCalendar() {
         "12": "Dicembre"
     };
 
-    getEvents(localStorage.getItem('house_url')) // recupera tutti gli eventi e li genera
-        .then(events => { events.forEach(e => { updateList(e); }); })
-        .catch(error => { console.error(error); });
-    
     /** Inserisce nel dom un evento */
     function updateList(event) {
         const { id, datetime, title, description = '', creator } = event; 
@@ -315,6 +310,18 @@ export function renderCalendar() {
         }
 
         return data.events; 
+    }
+
+    /** Controlla se nel localStorage sono presenti gli eventi */
+    // smette di chiamare l'endpoint ad ogni reload
+    if (!JSON.parse(localStorage.getItem('events_list'))) {
+        getEvents(localStorage.getItem('house_url'))
+            .then(events => { events.forEach(e => { updateList(e); }); })
+            .catch(error => { console.error(error); });
+    }
+
+    else {
+        updateList(JSON.parse(localStorage.getItem('events_list')));
     }
 
     return dom;
