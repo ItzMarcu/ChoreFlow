@@ -224,7 +224,7 @@ export function renderCalendar() {
         }
         
         // Codice sperimentale
-        const card = dom.createElement('div');
+        const card = document.createElement('div');
         card.innerHTML = eventTemplate;
         card.querySelector('.event-card-delete')?.addEventListener(async (e) => {
             e.preventDefault();
