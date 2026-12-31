@@ -237,7 +237,7 @@ export function renderCalendar() {
         const card = document.createElement('div');
         card.classList.add('fade-in');
         card.innerHTML = eventTemplate;
-        card.querySelector('.event-card-delete')?.addEventListener(async (e) => {
+        card.querySelector('.event-card-delete')?.addEventListener('click', async (e) => {
             e.preventDefault();
             const cardId = card.querySelector('.event-card-delete').getAttribute('event_id');
             const house_url = localStorage.getItem('house_url');
@@ -336,7 +336,7 @@ export function renderCalendar() {
     // smette di chiamare l'endpoint ad ogni reload
     if (!JSON.parse(localStorage.getItem('events_list'))) {
         getEvents(localStorage.getItem('house_url'))
-            .then(events => { events.forEach(e => { updateList(e); }); })
+            .then(events => { events.forEach(e => { updateList(e); }); }) // Sistemare l'aggiunta degli eventListener nei pulsanti
             .catch(error => { console.error(error); });
     }
 
