@@ -123,7 +123,6 @@ export function renderLogin() {
             return;
         }
         
-
         window.location.hash = '#dashboard';
     });
 
