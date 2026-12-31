@@ -351,7 +351,7 @@ export async function delete_event(event_id, house_url, creator) {
             WHERE 
                 id = ${event_id} 
                 AND house_url = ${house_url}
-                AND creatot = ${creator}
+                AND creator = ${creator}
             RETURNING id;
         `;
 
