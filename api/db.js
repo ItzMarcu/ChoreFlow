@@ -343,12 +343,15 @@ export async function create_event(datetime, title, description, house_url, crea
     }
 }
 
-export async function delete_event(event_id, house_url) {
+export async function delete_event(event_id, house_url, creator) {
     try {
         await sql`
             DELETE 
             FROM events
-            WHERE id = ${event_id} AND house_url = ${house_url};
+            WHERE 
+                id = ${event_id} 
+                AND house_url = ${house_url}
+                AND creatot = ${creator};
         `;
         
         return {
