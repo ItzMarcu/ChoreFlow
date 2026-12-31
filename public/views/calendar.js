@@ -222,7 +222,8 @@ export function renderCalendar() {
             localStorage.setItem('events_list', JSON.stringify(events_list));
         }
         
-        const card = document.createElement('div').classList.add('fade-in');
+        const card = document.createElement('div');
+        card.classList.add('fade-in');
         card.innerHTML = eventTemplate;
         card.querySelector('.event-card-delete')?.addEventListener(async (e) => {
             e.preventDefault();
