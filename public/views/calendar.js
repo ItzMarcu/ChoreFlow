@@ -140,6 +140,9 @@ export function renderCalendar() {
             creator: rawEvent.creator,
             createdAt: new Date(rawEvent.timestamp)
         };
+
+        // DEBUG 
+        console.log(event);
         
         /** Svuota tutti i campi dopo la chiamata alla proxy */
         dom.querySelectorAll('input').forEach(input => {
