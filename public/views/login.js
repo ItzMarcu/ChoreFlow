@@ -7,10 +7,10 @@ export function renderLogin() {
         <form>
             <div class="auth-container">
                 <label>Username</label>
-                <input type="text" placeholder="Username" required>
+                <input type="text" placeholder="Username" autocomplete="current-password" required>
 
                 <label>Password</label>
-                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Password" autocomplete="current-password" required>
 
                 <button id="login-button">Accedi</button>
                 <p>Non hai ancora un'account? <a href="#register">Registrati</a></p>
