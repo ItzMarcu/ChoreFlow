@@ -256,8 +256,8 @@ export function renderCalendar() {
             deleteButton.disabled = true;
             deleteButton.opacity = 0.75;
 
+            const data = await response.json();
             if (!response.ok) {
-                const data = await response.json();
                 
                 dom.querySelector('.toast').classList.remove('hidden');
                 dom.querySelector('#info').innerHTML = "Errore durante l'eliminazione della card";
@@ -270,6 +270,8 @@ export function renderCalendar() {
                 console.error(data);
                 return;
             }
+
+            console.error(data);
 
             dom.querySelector('.toast').classList.remove('hidden');
             dom.querySelector('#info').innerHTML = 'Evento eliminato con successo';
