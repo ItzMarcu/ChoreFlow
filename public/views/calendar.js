@@ -200,7 +200,6 @@ export function renderCalendar() {
         ? [parts[2], parts[1], parts[0]]
         : parts;
 
-        // TODO: Sistemare bug per cui non si vede il tasto elimina (! importante)
         const deleteButton = String(localStorage.getItem('nome')) == String(creator) ? `
                 <button type="button" class="event-card-delete" aria-label="Elimina evento">
                     <!-- icona SVG cestino -->
@@ -231,6 +230,7 @@ export function renderCalendar() {
             localStorage.setItem('events_list', JSON.stringify(events_list));
         }
         
+        // TODO: Sistemare pulsante, non si attiva quando premuto
         const card = document.createElement('div');
         card.classList.add('fade-in');
         card.innerHTML = eventTemplate;
