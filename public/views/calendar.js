@@ -147,6 +147,8 @@ export function renderCalendar() {
             input.value = '';
         });
 
+        dom.querySelector('.rooms-settings-creation-modal').classList.add('hidden'); 
+
         updateList(event);
         window.location.reload();
 
