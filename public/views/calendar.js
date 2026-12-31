@@ -315,6 +315,16 @@ export function renderCalendar() {
         return data.events; 
     }
 
+    /** renderizza gli events dal localStorage */
+    function renderEventsFromLocalStorageArray(eventsArr) {
+        const card = document.createElement('div');
+        card.classList.add('fade-in');
+        eventsArr.forEach(e => {
+            card.innerHTML = e;
+            dom.querySelector('.events-container').appendChild(card);
+        });
+    }
+
     /** Controlla se nel localStorage sono presenti gli eventi */
     // smette di chiamare l'endpoint ad ogni reload
     if (!JSON.parse(localStorage.getItem('events_list'))) {
@@ -324,7 +334,7 @@ export function renderCalendar() {
     }
 
     else {
-        updateList(JSON.parse(localStorage.getItem('events_list')));
+        renderEventsFromLocalStorageArray(JSON.parse(localStorage.getItem('events_list')));
     }
 
     return dom;
