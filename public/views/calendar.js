@@ -1,6 +1,6 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
-// Due task alla fine!
+// UNA TASK ALLA FINE!
 
 export function renderCalendar() {
     const dom = document.createElement('div');
@@ -317,12 +317,16 @@ export function renderCalendar() {
 
     /** renderizza gli events dal localStorage */
     function renderEventsFromLocalStorageArray(eventsArr) {
-        const card = document.createElement('div');
-        card.classList.add('fade-in');
+        const fragment = document.createDocumentFragment();
+        
         eventsArr.forEach(e => {
+            const card = document.createElement('div');
             card.innerHTML = e;
-            dom.querySelector('.events-container').appendChild(card);
+            card.classList.add('fade-in');
+            fragment.appendChild(card);
         });
+
+        dom.querySelector('.events-container').appendChild(fragment);
     }
 
     /** Controlla se nel localStorage sono presenti gli eventi */
