@@ -345,19 +345,30 @@ export async function create_event(datetime, title, description, house_url, crea
 
 export async function delete_event(event_id, house_url, creator) {
     try {
-        await sql`
+        const rows = await sql`
             DELETE 
             FROM events
             WHERE 
                 id = ${event_id} 
                 AND house_url = ${house_url}
-                AND creatot = ${creator};
+                AND creatot = ${creator}
+            RETURNING id;
         `;
-        
+
+        if (rows.length === 0) {
+            return {
+                success: false, 
+                status: 404,
+                error: 'Evento non trovato'
+            };
+        }
+
         return {
             success: true,
-            message: 'Evento eliminato con successo'            
+            message: 'Evento eliminato con successo',
+            deleted_id: rows[0].id            
         };
+    
     } catch (error) {
         return {
             success: false, 
