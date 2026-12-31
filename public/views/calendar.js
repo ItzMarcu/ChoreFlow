@@ -141,14 +141,15 @@ export function renderCalendar() {
             creator: rawEvent.creator,
             createdAt: new Date(rawEvent.timestamp)
         };
-
-        // TODO: Svuotare tutti i campi!
-        // campi da svuotare titolo, descrizione e data
+        
+        /** Svuota tutti i campi dopo la chiamata alla proxy */
         dom.querySelectorAll('input').forEach(input => {
             input.value = '';
         });
 
         updateList(event);
+        window.location.reload();
+
         dom.querySelector('.toast').classList.remove('hidden');
         dom.querySelector('#info').innerHTML = 'Evento creato con successo!';
 
