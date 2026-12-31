@@ -215,7 +215,7 @@ export function renderCalendar() {
         const eventTemplate = `
             <div class="event-card" creator="${creator}" event_id="${id}">
                 <div class="event-card-date"> ${d} <p class="event-card-date-month"> ${monthNumberToMonthNameConverter[m]} </p> </div>
-                <div class="event-card-content>
+                <div class="event-card-content">
                     <p class="event-card-content-title"> ${title} </p>
                     <p class= "event-card-content-description"> ${description} </p>
                 </div>
@@ -236,8 +236,12 @@ export function renderCalendar() {
         card.innerHTML = eventTemplate;
         card.querySelector('.event-card-delete')?.addEventListener('click', async (e) => {
             e.preventDefault();
-            const cardId = card.querySelector('.event-card-delete').getAttribute('event_id');
+            const cardId = card.querySelector('.event-card').getAttribute('event_id');
             const house_url = localStorage.getItem('house_url');
+
+            const deleteButton = card.querySelector('.event-card-delete');
+            deleteButton.disabled = true;
+            deleteButton.style.opacity = '0.75';
 
             const response = await fetch(`${PROXY_URL}/api/delete_event`, {
                 method: 'POST',
@@ -251,10 +255,6 @@ export function renderCalendar() {
                     creator: creator
                 })
             });
-
-            const deleteButton = card.querySelector('.event-card-delete');
-            deleteButton.disabled = true;
-            deleteButton.opacity = 0.75;
 
             const data = await response.json();
             if (!response.ok) {
@@ -282,7 +282,10 @@ export function renderCalendar() {
             dom.querySelector('#info').innerHTML = '';
 
             deleteButton.disabled = false;
-            deleteButton.opacity = 1;
+            deleteButton.style.opacity = '1';
+            
+            const events = await getEvents(localStorage.getItem('house_url'));
+            events.forEach(e => {updateList(e); });
 
             console.info(`Evento ${cardId} eliminato con successo`);
             return;
@@ -336,7 +339,7 @@ export function renderCalendar() {
     // smette di chiamare l'endpoint ad ogni reload
     if (!JSON.parse(localStorage.getItem('events_list'))) {
         getEvents(localStorage.getItem('house_url'))
-            .then(events => { events.forEach(e => { updateList(e); }); }) // Sistemare l'aggiunta degli eventListener nei pulsanti
+            .then(events => { events.forEach(e => { updateList(e); }); })
             .catch(error => { console.error(error); });
     }
 
