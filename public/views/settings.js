@@ -393,6 +393,10 @@ export function renderSettings() {
 
             return;
         }
+
+        localStorage.clear();
+        document.body.classList.remove('app-ready');
+        document.body.classList.add('is-auth');
         
         dom.querySelector('.toast').classList.remove('hidden');
         dom.querySelector('#info').innerHTML = 'Logout effettuato';
