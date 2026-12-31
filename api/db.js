@@ -328,11 +328,11 @@ export async function create_event(datetime, title, description, house_url, crea
             RETURNING *;
         `;
 
-        const event = rows[0]; 
+        const event = Array.isArray(rows) ? rows : Array.from(rows); 
 
         return {
             success: true,
-            messagge: 'Evento creato con successo',
+            message: 'Evento creato con successo',
             event
         };
     } catch (error) {
