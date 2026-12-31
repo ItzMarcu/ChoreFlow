@@ -1,6 +1,6 @@
 import { PROXY_URL, sleep } from "./utils/utils.js";
 
-// UNA TASK ALLA FINE!
+// TODO: Cercare di sistemare sti pulsanti di merda
 
 export function renderCalendar() {
     const dom = document.createElement('div');
@@ -230,7 +230,6 @@ export function renderCalendar() {
             localStorage.setItem('events_list', JSON.stringify(events_list));
         }
         
-        // TODO: Sistemare pulsante, non si attiva quando premuto
         const card = document.createElement('div');
         card.classList.add('fade-in');
         card.innerHTML = eventTemplate;
@@ -289,6 +288,13 @@ export function renderCalendar() {
 
             console.info(`Evento ${cardId} eliminato con successo`);
             return;
+        });
+
+        // ================== DEBUG ==================
+        // testando se viene cliccato l'<SVG>
+        dom.querySelector('svg').addEventListener('click', (e) => {
+            e.preventDefault();
+            console.log('Hai premuto SVG');
         });
 
         dom.querySelector('.events-container').appendChild(card);
