@@ -366,7 +366,7 @@ export async function delete_event(event_id, house_url, creator) {
         return {
             success: true,
             message: 'Evento eliminato con successo',
-            deleted_id: rows[0].id            
+            deleted_id: rows.id            
         };
     
     } catch (error) {
