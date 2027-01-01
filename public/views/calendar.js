@@ -140,9 +140,6 @@ export function renderCalendar() {
             creator: rawEvent.creator,
             createdAt: new Date(rawEvent.timestamp)
         };
-
-        // DEBUG 
-        console.log(event);
         
         /** Svuota tutti i campi dopo la chiamata alla proxy */
         dom.querySelectorAll('input').forEach(input => {
@@ -288,12 +285,6 @@ export function renderCalendar() {
 
             console.info(`Evento ${cardId} eliminato con successo`);
             return;
-        });
-
-        // ================== DEBUG ==================
-        // testando se viene cliccato l'<SVG>
-        dom.querySelector('.events-container').addEventListener('click', (e) => {
-            console.log(`target: ${e.target}, btn: ${e.target.closest('.event-card-delete')}`);
         });
 
         dom.querySelector('.events-container').appendChild(card);
