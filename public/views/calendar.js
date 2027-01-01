@@ -230,62 +230,6 @@ export function renderCalendar() {
         const card = document.createElement('div');
         card.classList.add('fade-in');
         card.innerHTML = eventTemplate;
-        card.querySelector('.event-card-delete')?.addEventListener('click', async (e) => {
-            e.preventDefault();
-            const cardId = card.querySelector('.event-card').getAttribute('event_id');
-            const house_url = localStorage.getItem('house_url');
-
-            const deleteButton = card.querySelector('.event-card-delete');
-            deleteButton.disabled = true;
-            deleteButton.style.opacity = '0.75';
-
-            const response = await fetch(`${PROXY_URL}/api/delete_event`, {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json'
-                }, 
-                body: JSON.stringify({
-                    id: cardId,
-                    house_url: house_url,
-                    creator: creator
-                })
-            });
-
-            const data = await response.json();
-            if (!response.ok) {
-                
-                dom.querySelector('.toast').classList.remove('hidden');
-                dom.querySelector('#info').innerHTML = "Errore durante l'eliminazione della card";
-
-                await sleep(3500);
-
-                dom.querySelector('.toast').classList.add('hidden');
-                dom.querySelector('#info').innerHTML = '';
-                
-                console.error(data);
-                return;
-            }
-
-            console.error(data);
-
-            dom.querySelector('.toast').classList.remove('hidden');
-            dom.querySelector('#info').innerHTML = 'Evento eliminato con successo';
-
-            await sleep(3500);
-
-            dom.querySelector('.toast').classList.add('hidden');
-            dom.querySelector('#info').innerHTML = '';
-
-            deleteButton.disabled = false;
-            deleteButton.style.opacity = '1';
-            
-            const events = await getEvents(localStorage.getItem('house_url'));
-            events.forEach(e => {updateList(e); });
-
-            console.info(`Evento ${cardId} eliminato con successo`);
-            return;
-        });
 
         dom.querySelector('.events-container').appendChild(card);
     }
@@ -341,6 +285,92 @@ export function renderCalendar() {
 
     else {
         renderEventsFromLocalStorageArray(JSON.parse(localStorage.getItem('events_list')));
+    }
+
+
+    const eventCardsCointainer = dom.querySelector('.events-container');
+    if (container && !container.dataset.deleteBound) {
+        container.dataset.deleteBound = 'true';
+
+        eventCardsCointainer.addEventListener('click', async (e) => {
+            const deleteButton = e.target.closest('.event-card-delete');
+            if (!deleteButton) { return; }
+
+            e.preventDefault();
+            const card = deleteButton.closest('.event-card');
+            const eventId = card?.getAttribute('event_id');
+            const creator = card?.getAttribute('creator');
+            const house_url = localStorage.getItem('house_url');
+            if (!eventId || !house_url || !creator) { return; }
+
+            deleteButton.disabled = true;
+            deleteButton.style.opacity = '0.75';
+
+            try {
+                const response = await fetch(`${PROXY_URL}/api/delete_event`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        id: eventId,
+                        house_url: house_url,
+                        creator: creator
+                    })
+                });
+                
+                const data = await response.json();
+                if (!response.ok || data.success === false) {
+                    console.error(data);
+
+                    dom.querySelector('.toast').classList.remove('hidden');
+                    dom.querySelector('#info').innerHTML = "Errore durante l'eliminazione dell'evento";
+
+                    await sleep(3500);
+
+                    dom.querySelector('.toast').classList.add('hidden');
+                    dom.querySelector('#info').innerHTML = '';
+
+                    return;
+                }
+
+                console.info(`Evento ${eventId} eliminato con successo`);
+
+                dom.querySelector('.toast').classList.remove('hidden');
+                dom.querySelector('#info').innerHTML = 'Evento eliminato con successo';
+
+                await sleep(3500);
+
+                dom.querySelector('.toast').classList.add('hidden');
+                dom.querySelector('#info').innerHTML = '';
+
+            } catch (error) {
+                console.error(error);
+                deleteButton.disabled = false;
+                deleteButton.style.opacity = '1';
+
+                dom.querySelector('.toast').classList.remove('hidden');
+                dom.querySelector('#info').innerHTML = "Errore durante l'eliminazione dell'evento";
+
+                await sleep(3500);
+
+                dom.querySelector('.toast').classList.add('hidden');
+                dom.querySelector('#info').innerHTML = '';
+            }
+        });
+    }
+
+    const cachedEvents = JSON.parse(localStorage.getItem('events_list') || 'null');
+    if (Array.isArray(cachedEvents) && cachedEvents.length > 0) {
+        renderEventsFromLocalStorageArray(cachedEvents);
+    } else {
+        getEvents(localStorage.getItem('house_url'))
+            .then(events => {
+                eventCardsCointainer.replaceChildren();
+                events.forEach(e => updateList(e));
+            })
+            .catch(error => console.error(error));
     }
 
     return dom;
