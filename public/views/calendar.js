@@ -274,20 +274,7 @@ export function renderCalendar() {
 
         dom.querySelector('.events-container').appendChild(fragment);
     }
-
-    /** Controlla se nel localStorage sono presenti gli eventi */
-    // smette di chiamare l'endpoint ad ogni reload
-    if (!JSON.parse(localStorage.getItem('events_list'))) {
-        getEvents(localStorage.getItem('house_url'))
-            .then(events => { events.forEach(e => { updateList(e); }); })
-            .catch(error => { console.error(error); });
-    }
-
-    else {
-        renderEventsFromLocalStorageArray(JSON.parse(localStorage.getItem('events_list')));
-    }
-
-
+    
     const eventCardsCointainer = dom.querySelector('.events-container');
     if (eventCardsCointainer && !eventCardsCointainer.dataset.deleteBound) {
         eventCardsCointainer.dataset.deleteBound = 'true';
