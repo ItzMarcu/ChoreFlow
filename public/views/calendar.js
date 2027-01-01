@@ -289,7 +289,7 @@ export function renderCalendar() {
 
 
     const eventCardsCointainer = dom.querySelector('.events-container');
-    if (container && !container.dataset.deleteBound) {
+    if (eventCardsCointainer && !eventCardsCointainer.dataset.deleteBound) {
         container.dataset.deleteBound = 'true';
 
         eventCardsCointainer.addEventListener('click', async (e) => {
