@@ -290,7 +290,7 @@ export function renderCalendar() {
 
     const eventCardsCointainer = dom.querySelector('.events-container');
     if (eventCardsCointainer && !eventCardsCointainer.dataset.deleteBound) {
-        container.dataset.deleteBound = 'true';
+        eventCardsCointainer.dataset.deleteBound = 'true';
 
         eventCardsCointainer.addEventListener('click', async (e) => {
             const deleteButton = e.target.closest('.event-card-delete');
